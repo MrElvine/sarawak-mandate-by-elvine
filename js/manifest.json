@@ -1,0 +1,9 @@
+[
+  "js/01-core.js",
+  "js/02-events.js",
+  "js/03-state.js",
+  "js/04-views.js",
+  "js/05-identity.js",
+  "js/06-campaign.js",
+  "js/07-shell.js"
+]

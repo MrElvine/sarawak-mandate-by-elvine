@@ -1,0 +1,15 @@
+{
+  "name": "sarawak-mandate",
+  "private": true,
+  "description": "Sarawak Mandate political strategy simulator. The game itself has no runtime npm dependencies.",
+  "scripts": {
+    "test:smoke": "node tests/smoke.js",
+    "test:events": "node tests/events-quality.js",
+    "test:sim": "node tests/simulation.js",
+    "check": "node tools/check-order.js && node --check js/boot-check.js",
+    "build": "node tools/build-single.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}
