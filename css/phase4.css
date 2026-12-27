@@ -1,0 +1,29 @@
+/* Phase 4 — decree catalogue, signature, inline DUN division */
+
+.decgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.deccard{border:1px solid rgba(19,32,59,.12);border-radius:12px;padding:12px;background:rgba(255,255,255,.72)}
+.deccard h3{margin:0 0 6px;font-size:16px}
+.deccard .decmeta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.deccount{font-variant-numeric:tabular-nums}
+.deccount.late{color:#b42318;font-weight:700}
+.decree-sheet .sigpad{margin-top:10px;border:1px dashed rgba(19,32,59,.35);border-radius:12px;background:#fffaf2;padding:8px 10px 4px;cursor:pointer}
+.decree-sheet .sigpad svg{width:100%;height:92px;display:block}
+.decree-sheet .signame{margin:0;text-align:center;font-size:13px;letter-spacing:.04em}
+.sigpath{fill:none;stroke:#1b2433;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sigpath.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:sigdraw 1.1s ease forwards}
+.sigflourish{fill:none;stroke:#8a3148;stroke-width:1.6;stroke-linecap:round}
+.sigflourish.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:sigdraw .7s .7s ease forwards}
+@keyframes sigdraw{to{stroke-dashoffset:0}}
+body.nomotion .sigpath.draw,body.nomotion .sigflourish.draw{animation:none;stroke-dashoffset:0}
+.decvote{margin-top:8px}
+.decvote .votehemi,.decvote .elh{max-width:520px}
+.decvote .tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.decvote .tally div{background:#f4f0e6;border-radius:10px;padding:8px;text-align:center}
+.decvote .tally b{display:block;font-size:22px}
+.declegacy{margin-top:14px}
+.decpress{height:8px;background:#e8ecf4;border-radius:6px;overflow:hidden;margin-top:6px}
+.decpress i{display:block;height:100%;background:#8a3148}
+@media (max-width:420px){
+  .decgrid{grid-template-columns:1fr}
+  .decvote .tally{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

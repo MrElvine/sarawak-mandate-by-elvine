@@ -5,5 +5,6 @@
   "js/04-views.js",
   "js/05-identity.js",
   "js/06-campaign.js",
-  "js/07-shell.js"
+  "js/07-shell.js",
+  "js/08-decrees.js"
 ]

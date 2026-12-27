@@ -1,5 +1,16 @@
 # QA report
 
+## Phase 4 — Decrees
+
+- A GPS start opened the decree desk with at least three situational decrees and no Policy Lab button.
+- The decree sheet showed the issue week, the five-week countdown, and a signature that stayed the same for one leader and changed for another.
+- Signing, skipping the inline division, and the combined summary all completed. The hemicycle stayed in the decree view.
+- An unsigned decree expired on the due week and was written to the journal.
+- A DAP start showed private motions. Publishing a shadow decree raised pressure.
+- A save with an older in-force policy kept that policy, its upkeep, and a read-only carried-forward record. The save key stayed `sps_v20`.
+- The decree desk did not overflow at 390 px. A browser pass found an undefined capital cost and decree text that stayed in the language of issue; both were fixed, and the sheet and the Malay desk were checked again.
+- `node tests/decrees.js` and `node tests/smoke.js` passed.
+
 ## Phase 3 — Visual identity
 
 - The menu, dashboard, situation dialog and election night were opened at 1280 px and 390 px.

@@ -294,7 +294,7 @@ function advise(){const l=S.lv,g=S.game,f=fin(),b=bud(),a=[],A=(ic,en,ms)=>a.pus
  if(l.approval<50)A("↘","Approval is slipping. Visit weak seats or fund a local project.","Sokongan merosot. Kunjungi kerusi lemah atau biayai projek tempatan.");
  if(f.ratio>100)A("▭","Debt is heavy. Repay some debt before the market notices.","Hutang tinggi. Bayar sebahagian hutang sebelum pasaran bimbang.");
  if(l.money<120||f.net<0)A("◈","Funds are thin. Run a tourism campaign or choose a tighter budget stance.","Dana tipis. Jalankan kempen pelancongan atau pilih pendirian belanjawan lebih ketat.");
- if(!S.policies.some(p=>String(p.status)==="2"))A("§","No laws in force yet. Draft one in the Policy Lab.","Belum ada polisi berkuat kuasa. Draf satu di Makmal Polisi.");
+ if(!S.policies.some(p=>String(p.status)==="2"))A("§","No decree is in force yet. Open the decree desk and sign one.","Belum ada dekri berkuat kuasa. Buka meja dekri dan tandatangani satu.");
  if(b.set!==g.term)A("▤","Table this term's budget (Budget tab).","Bentang belanjawan penggal ini (tab Belanjawan).");
  if(loyalty()<60)A("⬡","Coalition loyalty is low. Hold a Coalition retreat.","Kesetiaan gabungan rendah. Adakan retreat gabungan.");
  if(S.opp.str>65)A("⚠︎","The opposition is surging. Counter in marginal seats.","Pembangkang menaik. Bertindak di kerusi marginal.");
@@ -314,7 +314,7 @@ function outlookCard(){const g=S.game,l=S.lv,wk=g.wk||0,wl=Math.max(0,52-wk),pct
 function dashView(){
  const tabs=[["brief","▤",B("Briefing","Taklimat")],["marg","⚖︎",B("Marginal","Marginal")],["laws","§",B("Laws & budget","Polisi & belanjawan")],["trend","↗",B("Trends","Trend")],["ach","✦",B("Awards","Anugerah")]];
  const body=dtab==="marg"?marginCard():dtab==="laws"?campCard()+lawsCard():dtab==="trend"?histChart()+histCard():dtab==="ach"?achCard()+banner():`${typeof openStrip==="function"?openStrip():""}<div class="card sp">▤ <b>${t("news")}:</b> ${esc(news())}</div>${pollCard()}${advCard()}${feedCard()}`;
- const views=[["cmd","◫",B("Command","Arahan")],["policies","§",B("Policies","Polisi")],["budget","▤",B("Budget","Belanjawan")],["election","▣",B("Sandbox","Sandbox")],["journal","▤",B("Journal","Jurnal")]];
+ const views=[["cmd","◫",B("Command","Arahan")],["policies","§",B("Decrees","Dekri")],["budget","▤",B("Budget","Belanjawan")],["election","▣",B("Sandbox","Sandbox")],["journal","▤",B("Journal","Jurnal")]];
  const strip=`<div class="vt">${views.map(x=>`<button class="btn${dview===x[0]?" p":""}" data-dv="${x[0]}">${x[1]} ${x[2]}</button>`).join("")}</div>`;
  const wide=dview!=="cmd"?`<div class="dgc gW"><div class="card wp">${V[dview]().replace(/^<h2>.*?<\/h2>/,"")}</div></div>`:"";
  const mast=`<div class="cmdmast"><div><p class="k">${B("Command centre","Pusat arahan")}</p><h2>${esc((playerParty()||{}).abbr||"")} · ${playerBloc()==="gov"?B("Government","Kerajaan"):B("Opposition","Pembangkang")}</h2></div><div class="meta"><span>${B("Term","Penggal")} ${S.game.term}</span><span>${B("Week","Minggu")} ${Math.min(52,(S.game.wk||0)+1)}/52</span><span>${S.seats.length} ${B("seats","kerusi")}</span></div></div>`;

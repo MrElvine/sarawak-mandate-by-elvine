@@ -44,7 +44,7 @@ const refs = [...joined.matchAll(/assets\/images\/[A-Za-z0-9._-]+/g)].map((m) =>
 for (const rel of new Set(refs)) {
   if (!fs.existsSync(path.join(ROOT, rel))) fail("missing asset " + rel);
 }
-for (const rel of ["css/game.css", "css/phase3.css", "assets/hall.jpg", "assets/bg-fallback.svg"]) {
+for (const rel of ["css/game.css", "css/phase3.css", "css/phase4.css", "assets/hall.jpg", "assets/bg-fallback.svg"]) {
   if (!fs.existsSync(path.join(ROOT, rel))) fail("missing " + rel);
 }
 

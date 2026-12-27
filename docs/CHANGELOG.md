@@ -31,7 +31,16 @@
 - Tightened the layout for a 390 px screen. Gameplay, saves and election maths were not changed.
 - The smoke test passed after the visual change.
 
+## Phase 4 — 2026-12-27
+
+- Replaced the Policy Lab with a decree desk. The cabinet issues three to eight situational decrees, and an unsigned decree expires after five weeks.
+- Added a deterministic leader signature, an inline DUN hemicycle with a skip control, and a combined summary when several decrees are signed in the same week.
+- Gave opposition players private motions, shadow decrees and a seconding party, instead of government decrees.
+- Migrated existing `S.policies` on `sps_v20` saves into read-only carried-forward records. Upkeep and in-force effects still use the old policy ledger.
+- `node tests/decrees.js` and the smoke test passed.
+
 ## Intentionally unchanged
 
-- Policy Lab, event text, election maths, MA63 demands and the `sps_v20` save format.
+- Event text, election maths, MA63 demands and the `sps_v20` save format.
 - The six duplicate function declarations and their later-wins order.
+- The policy effect, upkeep and implementation calculations.

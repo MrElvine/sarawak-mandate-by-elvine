@@ -19,7 +19,7 @@ function dataUri(rel) {
   return "data:" + mime + ";base64," + buf.toString("base64");
 }
 
-let css = fs.readFileSync(path.join(ROOT, "css/game.css"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "css/phase3.css"), "utf8");
+let css = fs.readFileSync(path.join(ROOT, "css/game.css"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "css/phase3.css"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "css/phase4.css"), "utf8");
 css = css.replace(/\.\.\/assets\/[A-Za-z0-9._-]+/g, (rel) => dataUri(rel.replace("../", "")));
 
 let js = "";

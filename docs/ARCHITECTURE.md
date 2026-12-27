@@ -7,16 +7,17 @@ The playable project is now modular. `index.html` loads `css/game.css` and these
 1. `js/01-core.js` — language, divisions, map data
 2. `js/02-events.js` — situations
 3. `js/03-state.js` — campaign data, save/load, map drawing
-4. `js/04-views.js` — screens, Policy Lab, budget, dashboard
+4. `js/04-views.js` — screens, policy ledger, budget, dashboard
 5. `js/05-identity.js` — flags, portraits, forms, actions
 6. `js/06-campaign.js` — week loop, elections, negotiations
 7. `js/07-shell.js` — map controls, event UI, settings, boot
+8. `js/08-decrees.js` — decree catalogue, signature, inline division
 
 Each script starts with `"use strict"`. There are no ES modules. Shared `let` and `const` bindings stay in the classic script scope. The six duplicate functions still appear twice, and the later definition still wins. `npm run check` verifies that order. `npm run build` writes `dist/sarawak-mandate.html` with CSS, scripts and images inlined.
 
 Images live in `assets/`. `dunHall()` accepts either the extracted `hall.jpg` path or an inlined data URI.
 
-Phase 3 presentation lives in `css/phase3.css`, loaded after `css/game.css`. The single-file build inlines both stylesheets.
+Phase 3 presentation lives in `css/phase3.css`, loaded after `css/game.css`. Phase 4 decree styles live in `css/phase4.css`. The single-file build inlines all three stylesheets.
 
 The Phase 0 notes below describe the pre-split source. Gameplay rules in those notes still apply.
 
@@ -123,9 +124,9 @@ Resolved is not the same as fulfilled. Later constitutional work must count only
 
 ## Policies
 
-The Policy Lab lets the player type a title. `polAnalyze()` infers category, cost, upkeep and effects. `labSave()` stores the draft. A DUN vote can move it into implementation. `implTick()` counts down implementation. `policyTick()` and `polFx()` apply in-force effects. `polUpkeep()` feeds `fin()`. `softFx()` lets related in-force policies soften event effects.
+The player no longer writes a policy title. `js/08-decrees.js` keeps `S.game.decrees` and issues a short situational list. An unsigned decree expires after five weeks. The leader signs with a deterministic SVG mark, then an inline hemicycle uses `seatVote()`, `billStars()`, `hemiPos()` and `elOrder()`. A passed decree writes an in-force record into `S.policies`, so `policyTick()`, `polFx()`, `polUpkeep()`, `fin()` and `softFx()` still apply. Opposition players work through private motions, shadow decrees and a seconding party. Older `S.policies` on an `sps_v20` save are copied into read-only carried-forward records and keep their effects.
 
-There is no decree list, signature step, or constitutional reform pipeline.
+`implTick()` still finishes programmes that events add as implementing policies. There is no constitutional reform pipeline yet.
 
 ## UI
 
@@ -147,7 +148,7 @@ Existing settings already include language, colour-blind palette, contrast, map 
 | Save migration | Implemented for the Phase 1 cases: missing fields are filled, a bad save is refused and reported, and an 82-seat start restores the 82-seat map |
 | Modular project, external assets, standalone rebuild | Implemented in Phase 2 |
 | Visual atmosphere upgrade | Partially implemented: dark command-centre shell and Sarawak map exist; dashboard briefing, event atmosphere and election broadcast can go further |
-| Decree system replacing Policy Lab | Missing |
+| Decree system replacing Policy Lab | Implemented in Phase 4 |
 | Constitution of Sarawak reform | Missing |
 | 60 extra government and 60 extra opposition situations | Missing |
 | Weighted event selection and events-quality tests | Missing |
